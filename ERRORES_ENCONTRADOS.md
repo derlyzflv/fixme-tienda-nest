@@ -26,12 +26,9 @@ Module Cliente :Derlyz
 
 | # | Archivo | Línea | Tipo | ¿Qué estaba mal? | ¿Cómo lo detectaste? | ¿Cómo lo solucionaste? |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | `src/ejemplo/ejemplo.service.ts` | 10 | Typo | _(fila de ejemplo, bórrala) se llamaba `this.prisma.usuaro` en vez de `this.prisma.usuario`_ | _VS Code lo marcó en rojo: "Property 'usuaro' does not exist"_ | _corregí el nombre del modelo_ |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
+| 1 | `src/cliente/cliente.controller.ts` | 29 | Sintaxis | Al decorador `@Get(':id'` le faltaba el paréntesis de cierre `)` | VS Code lo marcó en rojo: `No se puede resolver la signatura de elemento Decorator de una propiedad cuando se llama como expresión. El runtime invocará el decorador con argumentos 2, pero el decorador espera 3` | Cerré el paréntesis en `@Get(':id')` |
+| 2 | `src/cliente/dto/create-cliente.dto.ts` | 12 | Typo | La propiedad del correo estaba escrita `emial!: string;` en vez de `email!: string;` | VS Code marcó en rojo `La propiedad "email" falta en el tipo "CreateClienteDto" en src/cliente/cliente.service.ts en linea 21 | Renombré la propiedad `emial` a `email` |
+| 3 | `src/cliente/cliente.service.ts` | 16 | Lógica | En `create`, buscaba duplicados comparando el correo con el nombre (`where: { email: data.nombre }`) en vez de `where: { email: data.email }` | Revisando el código detectando que no corresponde la asignacion del dato con el campo | Cambié `where: { email: data.nombre }` por `where: { email: data.email }` |
 
 Module Categoria : Sara
 

@@ -9,11 +9,11 @@ import { UpdateClienteDto } from './dto/update-cliente.dto.js';
 
 @Injectable()
 export class ClienteService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async create(data: CreateClienteDto) {
     const existe = await this.prisma.cliente.findUnique({
-      where: { email: data.nombre },
+      where: { email: data.email },
     });
     if (existe) {
       throw new ConflictException('Ya existe un cliente con ese correo');
